@@ -94,6 +94,14 @@ export default function InkBoard({ unit }: { unit: InkUnit }) {
   const [speechError, setSpeechError] = useState<string | null>(null);
   const [needsTapToStart, setNeedsTapToStart] = useState(false);
   const [showQuickCheck, setShowQuickCheck] = useState(false);
+  // Progressive op-by-op reveal for a scene marked `animated: true` - a
+  // teacher actually drawing while talking instead of a slide appearing
+  // fully formed. Real user direction 2026-12-31: "we can build this with
+  // animation as well". Reset per scene; counts up on a timer until every
+  // op in the scene has been drawn.
+  const [revealCount, setRevealCount] = useState(0);
+  const revealCountRef = useRef(0);
+  revealCountRef.current = revealCount;
 
   const topic = unit.topics[topicIndex];
   const scene = topic?.scenes[sceneIndex];
@@ -141,11 +149,37 @@ export default function InkBoard({ unit }: { unit: InkUnit }) {
     // script never needs to know the viewer's real screen size.
     const scale = box.width / DESIGN_WIDTH;
     ctx.scale(ratio * scale, ratio * scale);
-    renderOps(ctx, DESIGN_WIDTH, DESIGN_HEIGHT, activeScene.ops);
+    const shown = activeScene.animated ? revealCountRef.current : activeScene.ops.length;
+    renderOps(ctx, DESIGN_WIDTH, DESIGN_HEIGHT, activeScene.ops, activeScene.background ?? "paper", shown);
   }
 
   useEffect(() => {
     draw();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scene, revealCount]);
+
+  // Drive the progressive reveal: on a new scene, start at 0 (or fully shown
+  // for a non-animated scene) and step one op at a time until the whole
+  // scene has been drawn - paced so narration and drawing finish close
+  // together rather than the board racing ahead of or lagging the voice.
+  useEffect(() => {
+    if (!scene) return;
+    if (!scene.animated || scene.ops.length === 0) {
+      setRevealCount(scene?.ops.length ?? 0);
+      return;
+    }
+    setRevealCount(0);
+    const stepMs = Math.max(250, Math.min(900, 6000 / scene.ops.length));
+    const interval = window.setInterval(() => {
+      setRevealCount((count) => {
+        if (count >= scene.ops.length) {
+          window.clearInterval(interval);
+          return count;
+        }
+        return count + 1;
+      });
+    }, stepMs);
+    return () => window.clearInterval(interval);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scene]);
 

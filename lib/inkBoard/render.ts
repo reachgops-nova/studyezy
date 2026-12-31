@@ -98,6 +98,61 @@ function drawSet(ctx: CanvasRenderingContext2D, cx: number, cy: number, rx: numb
   ctx.textAlign = "left";
 }
 
+// The classic Khan Academy fraction-bar model: a rectangle cut into `parts`
+// equal segments, the first `shaded` of them filled in a second colour, with
+// the fraction's own label drawn underneath in that same colour - the exact
+// pairing (coloured region -> matching coloured label) a real Khan Academy
+// video uses so the shape and the symbol read as one idea, not two.
+function drawBarFraction(ctx: CanvasRenderingContext2D, op: Extract<InkOp, { type: "barFraction" }>) {
+  const { x, y, w, h, parts, shaded, color, shadedColor, label } = op;
+  const segW = w / Math.max(parts, 1);
+  for (let i = 0; i < parts; i++) {
+    const segX = x + i * segW;
+    if (i < shaded) {
+      ctx.fillStyle = shadedColor;
+      ctx.fillRect(segX, y, segW, h);
+    }
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(segX, y, segW, h);
+  }
+  if (label) {
+    setTextStyle(ctx, shadedColor, 26);
+    ctx.textAlign = "center";
+    ctx.fillText(label, x + w / 2, y + h + 36);
+    ctx.textAlign = "left";
+  }
+}
+
+// Same fraction model as a pie - a circle cut into `parts` equal wedges
+// starting from straight up, the first `shaded` filled in a second colour.
+function drawPieFraction(ctx: CanvasRenderingContext2D, op: Extract<InkOp, { type: "pieFraction" }>) {
+  const { cx, cy, r, parts, shaded, color, shadedColor, label } = op;
+  const step = (Math.PI * 2) / Math.max(parts, 1);
+  const start = -Math.PI / 2;
+  for (let i = 0; i < parts; i++) {
+    const a0 = start + i * step;
+    const a1 = a0 + step;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, a0, a1);
+    ctx.closePath();
+    if (i < shaded) {
+      ctx.fillStyle = shadedColor;
+      ctx.fill();
+    }
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+  }
+  if (label) {
+    setTextStyle(ctx, shadedColor, 26);
+    ctx.textAlign = "center";
+    ctx.fillText(label, cx, cy + r + 36);
+    ctx.textAlign = "left";
+  }
+}
+
 function drawAxes(ctx: CanvasRenderingContext2D, op: InkAxes) {
   const color = op.color ?? "#475569";
   const { x, y, width, height, xRange, yRange } = op;
@@ -123,29 +178,60 @@ function drawAxes(ctx: CanvasRenderingContext2D, op: InkAxes) {
   }
 }
 
-export function renderOps(ctx: CanvasRenderingContext2D, width: number, height: number, ops: InkOp[]) {
+export function renderOps(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  ops: InkOp[],
+  background: "paper" | "chalkboard" = "paper",
+  revealCount: number = ops.length,
+) {
   // Board background + faint ruled lines, same look as the original
-  // TeacherWritingSample board.
-  ctx.fillStyle = "#fbfdfb";
-  ctx.fillRect(0, 0, width, height);
-  ctx.strokeStyle = "rgba(68,135,162,.17)";
-  ctx.lineWidth = 1;
-  for (let ly = 34; ly < height; ly += 40) {
+  // TeacherWritingSample board - or the classic dark chalkboard, for a
+  // scene that opts into it (real user direction 2026-12-31, reacting to a
+  // real Khan Academy fraction video: dark backdrop, bright hand-drawn
+  // shapes, not a pale ruled page).
+  if (background === "chalkboard") {
+    ctx.fillStyle = "#15231c";
+    ctx.fillRect(0, 0, width, height);
+    ctx.strokeStyle = "rgba(255,255,255,.06)";
+    ctx.lineWidth = 1;
+    for (let ly = 34; ly < height; ly += 40) {
+      ctx.beginPath();
+      ctx.moveTo(0, ly);
+      ctx.lineTo(width, ly);
+      ctx.stroke();
+    }
+  } else {
+    ctx.fillStyle = "#fbfdfb";
+    ctx.fillRect(0, 0, width, height);
+    ctx.strokeStyle = "rgba(68,135,162,.17)";
+    ctx.lineWidth = 1;
+    for (let ly = 34; ly < height; ly += 40) {
+      ctx.beginPath();
+      ctx.moveTo(0, ly);
+      ctx.lineTo(width, ly);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = "rgba(235,88,166,.2)";
     ctx.beginPath();
-    ctx.moveTo(0, ly);
-    ctx.lineTo(width, ly);
+    ctx.moveTo(42, 0);
+    ctx.lineTo(42, height);
     ctx.stroke();
   }
-  ctx.strokeStyle = "rgba(235,88,166,.2)";
-  ctx.beginPath();
-  ctx.moveTo(42, 0);
-  ctx.lineTo(42, height);
-  ctx.stroke();
 
   const axesById = new Map<string, InkAxes>();
   for (const op of ops) if (op.type === "axes") axesById.set(op.id, op);
 
-  for (const op of ops) {
+  // Progressive reveal (InkScene.animated): draw only the first
+  // `revealCount` ops, same as a teacher who hasn't finished writing yet -
+  // InkBoard.tsx increments this over time and redraws. axesById still
+  // indexes every axes op up front so a point/curve that appears before its
+  // axes op's own slot (never happens in authored order, but cheap to be
+  // safe) still maps correctly.
+  const visibleOps = ops.slice(0, Math.max(0, Math.min(revealCount, ops.length)));
+
+  for (const op of visibleOps) {
     switch (op.type) {
       case "text":
         setTextStyle(ctx, op.color, op.size ?? 32);
@@ -153,6 +239,12 @@ export function renderOps(ctx: CanvasRenderingContext2D, width: number, height: 
         break;
       case "circle":
         drawCircle(ctx, op.x, op.y, op.r, op.color, op.fill ?? true);
+        break;
+      case "barFraction":
+        drawBarFraction(ctx, op);
+        break;
+      case "pieFraction":
+        drawPieFraction(ctx, op);
         break;
       case "line":
         drawLine(ctx, op.x1, op.y1, op.x2, op.y2, op.color, op.width ?? 4, op.dashed);

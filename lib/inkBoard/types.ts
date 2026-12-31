@@ -155,7 +155,56 @@ export interface InkCurve {
   width?: number;
 }
 
-export type InkOp = InkText | InkLine | InkArrow | InkBox | InkCircle | InkSet | InkMapping | InkAxes | InkPoint | InkCurve;
+/**
+ * A fraction bar - a rectangle divided into `parts` equal segments, the
+ * first `shaded` of them filled in a second colour. The classic Khan
+ * Academy "chalkboard" fraction-bar model (real user direction 2026-12-31,
+ * reacting to a real Khan Academy fraction-intro video: "can we try
+ * something like these?.. innovative way of teaching things easily"). Draw
+ * two of these side by side to compare fractions directly, the same way
+ * that video compares 1/4 against 1/8.
+ */
+export interface InkBarFraction {
+  type: "barFraction";
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  parts: number;
+  shaded: number;
+  color: InkColor;
+  shadedColor: InkColor;
+  /** e.g. "1/4" - drawn beneath the bar in shadedColor. */
+  label?: string;
+}
+
+/** The same fraction model as a pie: a circle cut into `parts` equal wedges, the first
+ * `shaded` of them filled in a second colour. */
+export interface InkPieFraction {
+  type: "pieFraction";
+  cx: number;
+  cy: number;
+  r: number;
+  parts: number;
+  shaded: number;
+  color: InkColor;
+  shadedColor: InkColor;
+  label?: string;
+}
+
+export type InkOp =
+  | InkText
+  | InkLine
+  | InkArrow
+  | InkBox
+  | InkCircle
+  | InkSet
+  | InkMapping
+  | InkAxes
+  | InkPoint
+  | InkCurve
+  | InkBarFraction
+  | InkPieFraction;
 
 export interface InkScene {
   /** Short label shown on the scene-switcher button, e.g. "1. அறிமுகம்". */
@@ -178,6 +227,24 @@ export interface InkScene {
    * the past which we can animate and use."
    */
   image?: ImageFrame;
+  /**
+   * "chalkboard" swaps the default pale ruled-paper background for a dark
+   * board with bright chalk-style defaults - the classic Khan Academy look
+   * (dark backdrop, colourful hand-drawn shapes built up stroke by stroke).
+   * Defaults to "paper" (today's look) when omitted, so every existing
+   * scene across every unit is unaffected. Per-scene, not per-topic/unit,
+   * so a lesson can open on the chalkboard for a concrete model and switch
+   * back to paper for a worked written example, exactly like changing
+   * which board you write on mid-lesson.
+   */
+  background?: "paper" | "chalkboard";
+  /**
+   * Reveals this scene's ops one at a time instead of all at once - a
+   * real teacher drawing while they talk, not a slide appearing fully
+   * formed. Defaults to false (today's instant render). Real user
+   * direction 2026-12-31: "we can build this with animation as well."
+   */
+  animated?: boolean;
 }
 
 /**
