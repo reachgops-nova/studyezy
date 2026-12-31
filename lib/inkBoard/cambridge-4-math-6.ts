@@ -74,8 +74,10 @@ export const CAMBRIDGE_4_MATH_6_INK: InkUnit = {
           say: "Your turn. Which is bigger, one third or one fifth? Think about it before checking.",
           ops: [
             { type: "text", value: "✍️ Try it yourself", x: 60, y: 50, color: PRACTICE_COLOR, size: 24 },
-            { type: "box", x: 60, y: 110, w: 610, h: 280, color: PRACTICE_COLOR, label: "1. Which is bigger: 1/3 or 1/5?\n2. Draw a bar cut into 6 equal parts and shade 2 of them.\n   What fraction is shaded?", labelSize: 18 },
-            { type: "text", value: "1) 1/3 is bigger - fewer cuts means bigger parts.\n2) 2/6 is shaded (which is the same amount as 1/3).", x: 720, y: 150, color: "#64748b", size: 16 },
+            { type: "box", x: 60, y: 110, w: 1260, h: 280, color: PRACTICE_COLOR, label: "1. Which is bigger: 1/3 or 1/5?\n2. Draw a bar cut into 6 equal parts and shade 2 of them.\n   What fraction is shaded?", labelSize: 18 },
+          ],
+          revealOps: [
+            { type: "box", x: 60, y: 410, w: 1260, h: 140, color: "#64748b", label: "1) 1/3 is bigger - fewer cuts means bigger parts.\n2) 2/6 is shaded (which is the same amount as 1/3).", labelSize: 18 },
           ],
         },
       ],
@@ -128,8 +130,10 @@ export const CAMBRIDGE_4_MATH_6_INK: InkUnit = {
           say: "Your turn. Find a fraction equivalent to three quarters, and a fraction equivalent to two fifths.",
           ops: [
             { type: "text", value: "✍️ Try it yourself", x: 60, y: 50, color: PRACTICE_COLOR, size: 24 },
-            { type: "box", x: 60, y: 110, w: 610, h: 280, color: PRACTICE_COLOR, label: "1. Find a fraction equivalent to 3/4.\n2. Find a fraction equivalent to 2/5.\n3. Is 4/10 equivalent to 2/5?", labelSize: 18 },
-            { type: "text", value: "1) 6/8 (multiply top and bottom by 2).\n2) 4/10 (multiply top and bottom by 2).\n3) Yes - 4/10 = 2/5, both equal the same amount.", x: 720, y: 150, color: "#64748b", size: 16 },
+            { type: "box", x: 60, y: 110, w: 1260, h: 280, color: PRACTICE_COLOR, label: "1. Find a fraction equivalent to 3/4.\n2. Find a fraction equivalent to 2/5.\n3. Is 4/10 equivalent to 2/5?", labelSize: 18 },
+          ],
+          revealOps: [
+            { type: "box", x: 60, y: 410, w: 1260, h: 160, color: "#64748b", label: "1) 6/8 (multiply top and bottom by 2).\n2) 4/10 (multiply top and bottom by 2).\n3) Yes - 4/10 = 2/5, both equal the same amount.", labelSize: 18 },
           ],
         },
       ],
@@ -179,8 +183,10 @@ export const CAMBRIDGE_4_MATH_6_INK: InkUnit = {
           say: "Your turn. Convert two and one third into a single fraction.",
           ops: [
             { type: "text", value: "✍️ Try it yourself", x: 60, y: 50, color: PRACTICE_COLOR, size: 24 },
-            { type: "box", x: 60, y: 110, w: 610, h: 280, color: PRACTICE_COLOR, label: "1. Convert 2 1/3 into a single fraction.\n2. Convert 3 1/2 into a single fraction.", labelSize: 18 },
-            { type: "text", value: "1) (2 x 3) + 1 = 7, so 2 1/3 = 7/3.\n2) (3 x 2) + 1 = 7, so 3 1/2 = 7/2.", x: 720, y: 150, color: "#64748b", size: 16 },
+            { type: "box", x: 60, y: 110, w: 1260, h: 280, color: PRACTICE_COLOR, label: "1. Convert 2 1/3 into a single fraction.\n2. Convert 3 1/2 into a single fraction.", labelSize: 18 },
+          ],
+          revealOps: [
+            { type: "box", x: 60, y: 410, w: 1260, h: 140, color: "#64748b", label: "1) (2 x 3) + 1 = 7, so 2 1/3 = 7/3.\n2) (3 x 2) + 1 = 7, so 3 1/2 = 7/2.", labelSize: 18 },
           ],
         },
       ],
@@ -219,8 +225,10 @@ export const CAMBRIDGE_4_MATH_6_INK: InkUnit = {
           say: "Your turn. Find two thirds of eighteen pencils, and two fifths of thirty students.",
           ops: [
             { type: "text", value: "✍️ Try it yourself", x: 60, y: 50, color: PRACTICE_COLOR, size: 24 },
-            { type: "box", x: 60, y: 110, w: 610, h: 280, color: PRACTICE_COLOR, label: "1. Find 2/3 of 18 pencils.\n2. Find 2/5 of 30 students.", labelSize: 18 },
-            { type: "text", value: "1) 18 ÷ 3 = 6, 6 x 2 = 12 pencils.\n2) 30 ÷ 5 = 6, 6 x 2 = 12 students.", x: 720, y: 150, color: "#64748b", size: 16 },
+            { type: "box", x: 60, y: 110, w: 1260, h: 280, color: PRACTICE_COLOR, label: "1. Find 2/3 of 18 pencils.\n2. Find 2/5 of 30 students.", labelSize: 18 },
+          ],
+          revealOps: [
+            { type: "box", x: 60, y: 410, w: 1260, h: 140, color: "#64748b", label: "1) 18 ÷ 3 = 6, 6 x 2 = 12 pencils.\n2) 30 ÷ 5 = 6, 6 x 2 = 12 students.", labelSize: 18 },
           ],
         },
       ],
@@ -270,8 +278,10 @@ export const CAMBRIDGE_4_MATH_6_INK: InkUnit = {
           say: "Your turn. Change three fifths into a percentage, and change seventy five percent back into a fraction.",
           ops: [
             { type: "text", value: "✍️ Try it yourself", x: 60, y: 50, color: PRACTICE_COLOR, size: 24 },
-            { type: "box", x: 60, y: 110, w: 610, h: 280, color: PRACTICE_COLOR, label: "1. Change 3/5 into a percentage.\n2. Change 75% into a fraction, in its simplest form.", labelSize: 18 },
-            { type: "text", value: "1) 3/5 = 60/100 = 60%.\n2) 75% = 75/100 = 3/4 (divide top and bottom by 25).", x: 720, y: 150, color: "#64748b", size: 16 },
+            { type: "box", x: 60, y: 110, w: 1260, h: 280, color: PRACTICE_COLOR, label: "1. Change 3/5 into a percentage.\n2. Change 75% into a fraction, in its simplest form.", labelSize: 18 },
+          ],
+          revealOps: [
+            { type: "box", x: 60, y: 410, w: 1260, h: 140, color: "#64748b", label: "1) 3/5 = 60/100 = 60%.\n2) 75% = 75/100 = 3/4 (divide top and bottom by 25).", labelSize: 18 },
           ],
         },
       ],

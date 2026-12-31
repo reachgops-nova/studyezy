@@ -245,6 +245,20 @@ export interface InkScene {
    * direction 2026-12-31: "we can build this with animation as well."
    */
   animated?: boolean;
+  /**
+   * Extra ops drawn only after the learner taps a "show answer" button -
+   * for a "Try it yourself" style scene where the worked solution used to
+   * be drawn immediately next to the question, giving the child nothing to
+   * actually do on screen. Real gap reported live 2026-12-31 looking at
+   * exactly that scene: "I am not able to answer this question
+   * interactively" - confirmed preference was the lighter tap-to-reveal
+   * fix (make the child attempt it first, then check), not a graded
+   * type-your-answer input. Ignored when absent (every existing scene is
+   * unaffected); when present, `revealLabel` is the button's own text
+   * (defaults to "Show answer" in InkBoard.tsx).
+   */
+  revealOps?: InkOp[];
+  revealLabel?: string;
 }
 
 /**

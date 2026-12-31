@@ -56,6 +56,8 @@ const STRINGS = {
     tapToListen: "🔊 தட்டி கேளுங்கள்",
     readAgain: "🔊 மீண்டும் படி",
     fullTest: "🧪 முழு தேர்வு",
+    showAnswer: "🔎 பதிலைக் காட்டு",
+    hideAnswer: "🙈 பதிலை மறை",
     startQuickCheck: (topicId: string) => `✅ ${topicId} - விரைவு சோதனை தொடங்கு`,
     audioPlayError: "ஒலியை இயக்க முடியவில்லை.",
     audioServiceError: "ஒலி சேவை இப்போது கிடைக்கவில்லை.",
@@ -65,6 +67,8 @@ const STRINGS = {
     tapToListen: "🔊 Tap to listen",
     readAgain: "🔊 Read again",
     fullTest: "🧪 Full test",
+    showAnswer: "🔎 Show answer",
+    hideAnswer: "🙈 Hide answer",
     startQuickCheck: (topicId: string) => `✅ ${topicId} - Start quick check`,
     audioPlayError: "Couldn't play the audio.",
     audioServiceError: "The audio service isn't available right now.",
@@ -102,6 +106,12 @@ export default function InkBoard({ unit }: { unit: InkUnit }) {
   const [revealCount, setRevealCount] = useState(0);
   const revealCountRef = useRef(0);
   revealCountRef.current = revealCount;
+  // Tap-to-reveal answer for a "Try it yourself" style scene (InkScene.
+  // revealOps) - the child attempts the question first, then taps to check,
+  // instead of the worked solution being drawn immediately next to it.
+  const [answerRevealed, setAnswerRevealed] = useState(false);
+  const answerRevealedRef = useRef(false);
+  answerRevealedRef.current = answerRevealed;
 
   const topic = unit.topics[topicIndex];
   const scene = topic?.scenes[sceneIndex];
@@ -149,14 +159,21 @@ export default function InkBoard({ unit }: { unit: InkUnit }) {
     // script never needs to know the viewer's real screen size.
     const scale = box.width / DESIGN_WIDTH;
     ctx.scale(ratio * scale, ratio * scale);
-    const shown = activeScene.animated ? revealCountRef.current : activeScene.ops.length;
-    renderOps(ctx, DESIGN_WIDTH, DESIGN_HEIGHT, activeScene.ops, activeScene.background ?? "paper", shown);
+    const extraOps = answerRevealedRef.current ? (activeScene.revealOps ?? []) : [];
+    const allOps = extraOps.length > 0 ? [...activeScene.ops, ...extraOps] : activeScene.ops;
+    const shown = activeScene.animated ? revealCountRef.current : allOps.length;
+    renderOps(ctx, DESIGN_WIDTH, DESIGN_HEIGHT, allOps, activeScene.background ?? "paper", shown);
   }
 
   useEffect(() => {
     draw();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scene, revealCount]);
+  }, [scene, revealCount, answerRevealed]);
+
+  useEffect(() => {
+    setAnswerRevealed(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scene]);
 
   // Drive the progressive reveal: on a new scene, start at 0 (or fully shown
   // for a non-animated scene) and step one op at a time until the whole
@@ -467,6 +484,19 @@ export default function InkBoard({ unit }: { unit: InkUnit }) {
             </div>
           ) : (
             <canvas ref={canvasRef} style={{ aspectRatio: `${DESIGN_WIDTH} / ${DESIGN_HEIGHT}` }} className="w-full rounded-lg" />
+          )}
+          {scene.revealOps && scene.revealOps.length > 0 && (
+            <div className="mt-3 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setAnswerRevealed((revealed) => !revealed)}
+                className={`rounded-lg px-4 py-2 text-sm font-black ${
+                  answerRevealed ? "border-2 border-slate-300 text-slate-600" : "bg-sky-600 text-white"
+                }`}
+              >
+                {answerRevealed ? t.hideAnswer : scene.revealLabel ?? t.showAnswer}
+              </button>
+            </div>
           )}
         </div>
         {isSpoonFedUnit && !showQuickCheck && (
