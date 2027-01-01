@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { InkTopic } from "@/lib/inkBoard/types";
 import { pickRandom, shuffleOptions } from "@/lib/inkBoard/quiz";
+import InkQuestionVisual from "./InkQuestionVisual";
 
 // The "Recite" half of RRT (Read, Recite, Test - Cover deliberately dropped,
 // real user direction 2026-10-20: "RCRT we can remove C, RRT is still
@@ -118,6 +119,7 @@ export default function InkQuickCheck({
           {t.closeX}
         </button>
       </div>
+      {q.visualOps && q.visualOps.length > 0 && <InkQuestionVisual ops={q.visualOps} />}
       <p className="hand text-xl text-slate-800">{q.prompt}</p>
       <div className="mt-4 flex flex-col gap-2">
         {q.options.map((opt, i) => {

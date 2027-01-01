@@ -82,8 +82,12 @@ export const CAMBRIDGE_4_MATH_6_INK: InkUnit = {
         },
       ],
       questions: [
-        { id: "6.1-q1", prompt: "A bar is cut into 8 equal parts and 3 are shaded. What fraction is shaded?", options: ["3/8", "8/3", "3/5", "5/8"], correctIndex: 0, explanation: "3 parts shaded out of 8 equal parts is 3/8." },
-        { id: "6.1-q2", prompt: "Which fraction describes the smallest piece?", options: ["1/4", "1/10", "1/2", "1/3"], correctIndex: 1, explanation: "The bigger the bottom number, the more cuts, so the smaller each piece is. 1/10 has the most cuts." },
+        { id: "6.1-q1", prompt: "A bar is cut into 8 equal parts and 3 are shaded. What fraction is shaded?", options: ["3/8", "8/3", "3/5", "5/8"], correctIndex: 0, explanation: "3 parts shaded out of 8 equal parts is 3/8.", visualOps: [{ type: "barFraction", x: 100, y: 110, w: 700, h: 120, parts: 8, shaded: 3, color: "#1e293b", shadedColor: "#34d399" }] },
+        { id: "6.1-q2", prompt: "Which fraction describes the smallest piece: 1/4, 1/10, 1/2, or 1/3?", options: ["1/4", "1/10", "1/2", "1/3"], correctIndex: 1, explanation: "The bigger the bottom number, the more cuts, so the smaller each piece is. 1/10 has the most cuts.", visualOps: [
+          { type: "barFraction", x: 60, y: 20, w: 760, h: 50, parts: 4, shaded: 1, color: "#1e293b", shadedColor: "#34d399", label: "1/4" },
+          { type: "barFraction", x: 60, y: 130, w: 760, h: 50, parts: 10, shaded: 1, color: "#1e293b", shadedColor: "#f472b6", label: "1/10" },
+          { type: "barFraction", x: 60, y: 240, w: 760, h: 50, parts: 2, shaded: 1, color: "#1e293b", shadedColor: "#60a5fa", label: "1/2" },
+        ] },
       ],
     },
 
@@ -138,8 +142,15 @@ export const CAMBRIDGE_4_MATH_6_INK: InkUnit = {
         },
       ],
       questions: [
-        { id: "6.2-q1", prompt: "Which fraction is equivalent to 1/3?", options: ["2/6", "3/1", "1/6", "2/3"], correctIndex: 0, explanation: "Multiply top and bottom by 2: 1x2/3x2 = 2/6." },
-        { id: "6.2-q2", prompt: "To turn 2/5 into an equivalent fraction with 10 on the bottom, what do you do to the top number?", options: ["Multiply it by 2", "Add 2 to it", "Leave it unchanged", "Divide it by 2"], correctIndex: 0, explanation: "5 x 2 = 10, so the top number must also be multiplied by 2: 2 x 2 = 4, giving 4/10." },
+        { id: "6.2-q1", prompt: "Which fraction is equivalent to 1/3?", options: ["2/6", "3/1", "1/6", "2/3"], correctIndex: 0, explanation: "Multiply top and bottom by 2: 1x2/3x2 = 2/6.", visualOps: [
+          { type: "barFraction", x: 80, y: 40, w: 740, h: 90, parts: 3, shaded: 1, color: "#1e293b", shadedColor: "#34d399", label: "1/3" },
+          { type: "barFraction", x: 80, y: 190, w: 740, h: 90, parts: 6, shaded: 2, color: "#1e293b", shadedColor: "#f472b6", label: "? / 6" },
+        ] },
+        { id: "6.2-q2", prompt: "To turn 2/5 into an equivalent fraction with 10 on the bottom, what do you do to the top number?", options: ["Multiply it by 2", "Add 2 to it", "Leave it unchanged", "Divide it by 2"], correctIndex: 0, explanation: "5 x 2 = 10, so the top number must also be multiplied by 2: 2 x 2 = 4, giving 4/10.", visualOps: [
+          { type: "text", value: "2    2 x 2    ?", x: 150, y: 140, color: "#1e293b", size: 44 },
+          { type: "line", x1: 150, y1: 160, x2: 220, y2: 160, color: "#1e293b", width: 3 },
+          { type: "text", value: "5    5 x 2    10", x: 150, y: 220, color: "#1e293b", size: 44 },
+        ] },
       ],
     },
 
@@ -191,8 +202,16 @@ export const CAMBRIDGE_4_MATH_6_INK: InkUnit = {
         },
       ],
       questions: [
-        { id: "6.3-q1", prompt: "What is 2 1/4 written as a single fraction?", options: ["9/4", "8/4", "2/4", "5/4"], correctIndex: 0, explanation: "(2 x 4) + 1 = 9, so 2 1/4 = 9/4." },
-        { id: "6.3-q2", prompt: "What is 11/4 written as a mixed number?", options: ["2 3/4", "3 1/4", "2 1/4", "4 3/4"], correctIndex: 0, explanation: "11 ÷ 4 = 2 remainder 3, so 11/4 = 2 3/4." },
+        { id: "6.3-q1", prompt: "What is 2 1/4 written as a single fraction?", options: ["9/4", "8/4", "2/4", "5/4"], correctIndex: 0, explanation: "(2 x 4) + 1 = 9, so 2 1/4 = 9/4.", visualOps: [
+          { type: "pieFraction", cx: 220, cy: 170, r: 130, parts: 1, shaded: 1, color: "#1e293b", shadedColor: "#34d399", label: "1 whole" },
+          { type: "pieFraction", cx: 560, cy: 170, r: 130, parts: 4, shaded: 1, color: "#1e293b", shadedColor: "#f472b6", label: "1/4" },
+          { type: "text", value: "= 2 1/4", x: 760, y: 180, color: "#1e293b", size: 32 },
+        ] },
+        { id: "6.3-q2", prompt: "What is 11/4 written as a mixed number?", options: ["2 3/4", "3 1/4", "2 1/4", "4 3/4"], correctIndex: 0, explanation: "11 ÷ 4 = 2 remainder 3, so 11/4 = 2 3/4.", visualOps: [
+          { type: "barFraction", x: 60, y: 40, w: 760, h: 80, parts: 4, shaded: 4, color: "#1e293b", shadedColor: "#34d399", label: "whole 1" },
+          { type: "barFraction", x: 60, y: 160, w: 760, h: 80, parts: 4, shaded: 4, color: "#1e293b", shadedColor: "#34d399", label: "whole 2" },
+          { type: "barFraction", x: 60, y: 280, w: 570, h: 50, parts: 4, shaded: 3, color: "#1e293b", shadedColor: "#f472b6" },
+        ] },
       ],
     },
 
@@ -233,8 +252,13 @@ export const CAMBRIDGE_4_MATH_6_INK: InkUnit = {
         },
       ],
       questions: [
-        { id: "6.4-q1", prompt: "What is 3/5 of 20 apples?", options: ["12", "15", "4", "20"], correctIndex: 0, explanation: "20 ÷ 5 = 4, then 4 x 3 = 12." },
-        { id: "6.4-q2", prompt: "What is the first step to find 2/7 of 21?", options: ["Divide 21 by 7", "Multiply 21 by 7", "Add 2 to 21", "Divide 21 by 2"], correctIndex: 0, explanation: "Always divide by the bottom number first: 21 ÷ 7 = 3, then multiply by the top number: 3 x 2 = 6." },
+        { id: "6.4-q1", prompt: "What is 3/5 of 20 apples?", options: ["12", "15", "4", "20"], correctIndex: 0, explanation: "20 ÷ 5 = 4, then 4 x 3 = 12.", visualOps: [
+          { type: "barFraction", x: 90, y: 110, w: 720, h: 120, parts: 5, shaded: 3, color: "#1e293b", shadedColor: "#fbbf24", label: "3/5 of 20 apples" },
+          { type: "text", value: "20 apples shared into 5 equal groups", x: 90, y: 280, color: "#1e293b", size: 22 },
+        ] },
+        { id: "6.4-q2", prompt: "What is the first step to find 2/7 of 21?", options: ["Divide 21 by 7", "Multiply 21 by 7", "Add 2 to 21", "Divide 21 by 2"], correctIndex: 0, explanation: "Always divide by the bottom number first: 21 ÷ 7 = 3, then multiply by the top number: 3 x 2 = 6.", visualOps: [
+          { type: "barFraction", x: 90, y: 120, w: 720, h: 120, parts: 7, shaded: 2, color: "#1e293b", shadedColor: "#fbbf24", label: "2/7 of 21" },
+        ] },
       ],
     },
 
@@ -286,8 +310,14 @@ export const CAMBRIDGE_4_MATH_6_INK: InkUnit = {
         },
       ],
       questions: [
-        { id: "6.5-q1", prompt: "What is 1/4 written as a percentage?", options: ["25%", "14%", "40%", "4%"], correctIndex: 0, explanation: "1/4 = 25/100 = 25%." },
-        { id: "6.5-q2", prompt: "What is 0.75 written as a fraction in its simplest form?", options: ["3/4", "75/4", "7/5", "1/4"], correctIndex: 0, explanation: "0.75 = 75/100, which simplifies to 3/4." },
+        { id: "6.5-q1", prompt: "What is 1/4 written as a percentage?", options: ["25%", "14%", "40%", "4%"], correctIndex: 0, explanation: "1/4 = 25/100 = 25%.", visualOps: [
+          { type: "pieFraction", cx: 220, cy: 170, r: 130, parts: 4, shaded: 1, color: "#1e293b", shadedColor: "#a78bfa", label: "1/4" },
+          { type: "text", value: "1/4  =  ?%", x: 480, y: 180, color: "#1e293b", size: 36 },
+        ] },
+        { id: "6.5-q2", prompt: "What is 0.75 written as a fraction in its simplest form?", options: ["3/4", "75/4", "7/5", "1/4"], correctIndex: 0, explanation: "0.75 = 75/100, which simplifies to 3/4.", visualOps: [
+          { type: "barFraction", x: 90, y: 110, w: 720, h: 120, parts: 4, shaded: 3, color: "#1e293b", shadedColor: "#a78bfa" },
+          { type: "text", value: "0.75 of the bar is shaded", x: 90, y: 280, color: "#1e293b", size: 22 },
+        ] },
       ],
     },
   ],

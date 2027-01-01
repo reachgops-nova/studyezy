@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { InkQuestion, InkUnit } from "@/lib/inkBoard/types";
 import { pickRandom, shuffleOptions } from "@/lib/inkBoard/quiz";
 import type { StoredUnitResult } from "@/lib/types";
+import InkQuestionVisual from "./InkQuestionVisual";
 
 // The "Test" half of RRT (Read, Recite, Test - see InkQuickCheck.tsx for
 // why there's no Cover step). A longer, randomly-drawn test spanning every
@@ -108,6 +109,7 @@ export default function InkTestSession({ unit }: { unit: InkUnit }) {
         </header>
         <div className="p-6 sm:p-8">
           <p className="font-mono text-xs font-bold text-slate-400">தலைப்பு {q.topicId}</p>
+          {q.visualOps && q.visualOps.length > 0 && <div className="mt-2"><InkQuestionVisual ops={q.visualOps} /></div>}
           <p className="hand mt-2 text-2xl text-slate-800">{q.prompt}</p>
           <div className="mt-5 flex flex-col gap-2">
             {q.options.map((opt, i) => {

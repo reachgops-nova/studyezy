@@ -276,6 +276,17 @@ export interface InkQuestion {
   options: string[];
   correctIndex: number;
   explanation: string;
+  /**
+   * An optional small hand-drawn diagram (same InkOp vocabulary as a
+   * scene, e.g. a barFraction/pieFraction matching the numbers in
+   * `prompt`) shown above the question text in the Quick Check and Full
+   * test. Real gap reported live 2027-01-01: the quiz was pure text, with
+   * "no relevance between question asked in the board and below" - the
+   * child had just seen a fraction bar taught on the board, then the quiz
+   * gave them only a sentence with no picture at all. Ignored when absent
+   * (every existing question across every unit is unaffected).
+   */
+  visualOps?: InkOp[];
 }
 
 export interface InkTopic {
